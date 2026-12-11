@@ -3,5 +3,8 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/writing/dune-dashboards-2026", "destination": "/writing", "permanent": true },
+    { "source": "/writing/power-bi-dashboards-rebuilt", "destination": "/writing", "permanent": true }
+  ]
 }
