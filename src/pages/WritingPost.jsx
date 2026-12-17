@@ -6,6 +6,7 @@ import { clipDescription } from '../../scripts/prerender-lib.mjs';
 import {
   WritingHeader,
   WritingFooter,
+  Subscribe,
   setMeta,
   setCanonical,
   setSocial
@@ -74,6 +75,7 @@ export default function WritingPost({ slug }) {
                 Email me
               </a>
             </footer>
+            <Subscribe />
           </article>
         ) : (
           <div className="writing-head">

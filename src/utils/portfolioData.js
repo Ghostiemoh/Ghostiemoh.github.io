@@ -40,25 +40,57 @@ export const services = [
     title: 'Data cleaning and validation',
     detail:
       'A messy spreadsheet or export turned into a structurally sound dataset: types, duplicates, blanks, inconsistent labels, and integrity checks such as line-item totals.',
-    scope: 'Usually 3 to 5 hours'
+    scope: 'Usually 3 to 5 hours',
+    id: 'cleaning',
+    youSend: 'The file or export, and what it will be used for.',
+    youGet: [
+      'The cleaned file, in the format you already work in',
+      'A log of every change and check, so the result can be audited',
+      'A short note on anything that could not be fixed, and why'
+    ],
+    proof: { label: 'X account data, filled and checked', href: '/#work' }
   },
   {
     title: 'SQL reporting layer',
     detail:
       'Your recurring questions written as reusable queries and views, so the same numbers can be re-run each month with no rework.',
-    scope: 'Usually 1 to 2 days'
+    scope: 'Usually 1 to 2 days',
+    id: 'sql',
+    youSend: 'Read access or a schema, and the questions you ask every month.',
+    youGet: [
+      'Commented queries and views',
+      'A short run guide, so someone else can refresh them',
+      'Sample output checked against the numbers you report today'
+    ],
+    proof: { label: 'Asking a sales database six sharper questions', href: '/#work' }
   },
   {
     title: 'Excel or Power BI dashboard',
     detail:
       'A report built around the decision a reader has to make, with slicers for self-serve exploration and a short written read of what it shows.',
-    scope: 'Usually 1 to 2 days'
+    scope: 'Usually 1 to 2 days',
+    id: 'dashboard',
+    youSend: 'The data, and the decision the report has to support.',
+    youGet: [
+      'The .pbix or .xlsx file, yours to keep and edit',
+      'A written read of what the report shows and what to do next',
+      'Every headline figure checked against the source rows'
+    ],
+    proof: { label: 'Nigeria inflation monitor', href: '/writing/nigeria-inflation-power-bi' }
   },
   {
     title: 'On-chain dashboard',
     detail:
       'A Dune dashboard on Solana DEX flow, wallet cohorts, or protocol revenue, with the query logic documented and open to fork.',
-    scope: 'Scoped per question'
+    scope: 'Scoped per question',
+    id: 'onchain',
+    youSend: 'The protocol, token, or wallets, and the question you need answered.',
+    youGet: [
+      'A public Dune dashboard',
+      'Documented queries, open to fork',
+      'A written read of the findings'
+    ],
+    proof: { label: 'The Solana DEX crash that was really one venue', href: '/writing/solana-dex-crash' }
   }
 ];
 
@@ -809,4 +841,231 @@ export const credentials = [
     year: '2025',
     href: '/legacy/Certificates/4.html'
   }
+];
+
+// ------------------------------------------------------------ /services page
+// How an engagement runs. No promised response times or prices: quotes are
+// written per brief.
+export const engagementSteps = [
+  {
+    title: 'Brief',
+    detail: 'You send the question, the data or a sample of it, and a deadline. The form below writes the email for you.'
+  },
+  {
+    title: 'Scope',
+    detail: 'I reply with what I can deliver, how long it takes, and a quote. Nothing starts until you agree to it.'
+  },
+  {
+    title: 'Build and check',
+    detail: 'The work is done in the tools you already use, and every headline figure is checked against the source rows before it reaches you.'
+  },
+  {
+    title: 'Handover',
+    detail: 'You get the files, a written read of what they show, and the next step I would take if it were my decision.'
+  }
+];
+
+export const faqs = [
+  {
+    q: 'What do you need from me to quote?',
+    a: 'The question you are trying to answer, a sample of the data (even a screenshot of the columns helps), and when you need it. That is usually enough to scope the work.'
+  },
+  {
+    q: 'Which tools do you work in?',
+    a: 'Excel, SQL, and Power BI for most work, and Dune for on-chain analysis. You keep every file, in a format you can open and edit yourself.'
+  },
+  {
+    q: 'Is my data kept private?',
+    a: 'Yes. Client work is not shown on this site or anywhere else without your permission, which is why some recent work is not listed here.'
+  },
+  {
+    q: 'What time zone are you in?',
+    a: 'Abuja, Nigeria (UTC+1), with good overlap into European and US morning hours.'
+  },
+  {
+    q: 'Can I see work like mine first?',
+    a: 'Every package links to a finished example, and the case studies on the homepage show the full path from question to recommendation.'
+  }
+];
+
+// ------------------------------------------------------- /nigeria data desk
+// Every figure below is quoted from the case study named in caseSlug, which in
+// turn traces to the NBS workbooks in the linked repository. The test file
+// checks that every number here appears in that case study's own text.
+export const dataDesk = [
+  {
+    id: 'inflation',
+    caseSlug: 'nigeria-inflation-monitor',
+    indicator: 'Inflation',
+    period: 'September 2026',
+    source: 'NBS consumer price index',
+    cadence: 'NBS publishes the CPI monthly.',
+    headline: { label: 'Headline inflation, year on year', value: '14.63%' },
+    figures: [
+      { label: 'Food inflation', value: '19.59%' },
+      { label: 'Core inflation', value: '12.95%' },
+      { label: 'Food inflation, Lagos', value: '34.4%' }
+    ],
+    read:
+      'Headline inflation sat between 15.06% and 15.93% from January to August before easing in September. Underneath it, core cooled while food heated up, and food and drinks alone contributes 7.27 of the 14.63 points.',
+    watch:
+      'Food inflation, and the gap between zones. If food cools the way core already has, the headline should resume falling.',
+    writing: '/writing/nigeria-inflation-power-bi',
+    repo: 'https://github.com/Ghostiemoh/nigeria-inflation-power-bi',
+    pdf: '/projects/nigeria-inflation-dashboard.pdf'
+  },
+  {
+    id: 'gdp',
+    caseSlug: 'nigeria-gdp-monitor',
+    indicator: 'GDP',
+    period: 'Q2 2026',
+    source: 'NBS quarterly GDP',
+    cadence: 'NBS publishes GDP quarterly.',
+    headline: { label: 'Real GDP growth, year on year', value: '4.43%' },
+    figures: [
+      { label: 'Nominal GDP', value: '₦119.29 trillion' },
+      { label: 'Nominal growth', value: '18.43%' },
+      { label: 'Non-oil contribution', value: '4.14 points' }
+    ],
+    read:
+      'The headline rose only 0.20 points, but agriculture (1.15 points) and ICT (1.08) delivered just over half of all growth, while electricity and gas went from 11.5% growth to a 10.6% contraction.',
+    watch:
+      'Electricity and gas as the leading drag, and how much of nominal growth is price change: 13.40 of the 18.43 points this quarter.',
+    writing: '/writing/nigeria-gdp-power-bi',
+    repo: 'https://github.com/Ghostiemoh/nigeria-gdp-power-bi',
+    pdf: '/projects/nigeria-gdp-dashboard.pdf'
+  },
+  {
+    id: 'telecoms',
+    caseSlug: 'nigeria-telecoms-subscriptions',
+    indicator: 'Telecoms',
+    period: 'Q4 2025',
+    source: 'NBS quarterly telecoms statistics',
+    cadence: 'NBS publishes telecoms data quarterly.',
+    headline: { label: 'Mobile subscriptions in the quarter', value: '327.5 million' },
+    figures: [
+      { label: 'MTN share', value: '52.1%' },
+      { label: 'Airtel share', value: '34.3%' },
+      { label: 'Glo share', value: '11.7%' }
+    ],
+    read:
+      'The highest quarter in the seven on record here, 13.9% above the Q3 2024 low that followed the NIN-SIM disconnection exercise.',
+    watch:
+      'Quote the latest single quarter. The 2 billion figure seen elsewhere is seven quarters added together, not a subscriber count.',
+    writing: '/writing/nigeria-telecoms-power-bi',
+    repo: 'https://github.com/Ghostiemoh/nigeria-telecoms-power-bi',
+    pdf: '/projects/nigeria-telecoms-dashboard.pdf'
+  }
+];
+
+// ----------------------------------------------------------- /tools page
+// Free downloads. `size` is checked against the real file by the test suite.
+export const tools = [
+  {
+    group: 'Power BI custom visuals',
+    note: 'Import into Power BI Desktop with "Import a visual from a file". Built in TypeScript and D3.',
+    items: [
+      {
+        name: 'Nigeria hex tile map',
+        detail:
+          'All 36 states and the FCT as equal-sized hex tiles, so Lagos and the smallest state carry the same visual weight. Built because Power BI has no map that shows 37 small areas at equal weight.',
+        href: '/projects/nigeria-hex-map.pbiviz',
+        kind: '.pbiviz',
+        size: '25 KB',
+        seen: { label: 'Used in the inflation monitor', href: '/writing/nigeria-inflation-power-bi' }
+      },
+      {
+        name: 'Shift dumbbell',
+        detail:
+          'Compares every category at two points in time and sorts by the size of the change, so the biggest movers lead the chart. Power BI does not ship a dumbbell chart.',
+        href: '/projects/shift-dumbbell.pbiviz',
+        kind: '.pbiviz',
+        size: '29 KB',
+        seen: { label: 'Used in the GDP monitor', href: '/writing/nigeria-gdp-power-bi' }
+      }
+    ]
+  },
+  {
+    group: 'Report files',
+    items: [
+      {
+        name: 'Nigeria telecoms report',
+        detail: 'The full Power BI file behind the telecoms case study: operators, states, zones, and quarter on quarter change.',
+        href: '/projects/nigeria-telecoms-dashboard.pbix',
+        kind: '.pbix',
+        size: '70 KB',
+        seen: { label: 'Read the write-up', href: '/writing/nigeria-telecoms-power-bi' }
+      }
+    ]
+  },
+  {
+    group: 'Practice workbooks',
+    note: 'Real case study files. Open them, take the pivots apart, and try to reach the same finding.',
+    items: [
+      {
+        name: 'Call centre service levels',
+        detail: '20 agents and 1,251 daily records. The finding: a peak-hour queue problem, not an agent-quality one.',
+        href: '/projects/call-center-analysis.xlsx',
+        kind: '.xlsx',
+        size: '46 KB',
+        seen: { label: 'Read the write-up', href: '/writing/call-centre-service-levels' }
+      },
+      {
+        name: 'Bicycle sales performance',
+        detail: '1,000 customers, segmented by region, commute, and occupation.',
+        href: '/projects/bike-sales.xlsx',
+        kind: '.xlsx',
+        size: '674 KB',
+        seen: { label: 'Repository', href: 'https://github.com/Ghostiemoh/bicycle-sales-performance' }
+      },
+      {
+        name: 'Retail sales, 2011 to 2016',
+        detail: '113,036 orders, and a partial year that looks like a downturn until you check the coverage.',
+        href: '/projects/retail-sales-dashboard.xlsx',
+        kind: '.xlsx',
+        size: '11.4 MB',
+        seen: { label: 'See the case study', href: '/#work' }
+      },
+      {
+        name: 'Coffee shop sales',
+        detail: '149,116 transactions across three stores, where revenue grew from bigger baskets, not more visits.',
+        href: '/projects/coffee-shop-sales.xlsx',
+        kind: '.xlsx',
+        size: '15.3 MB',
+        seen: { label: 'See the case study', href: '/#work' }
+      }
+    ]
+  },
+  {
+    group: 'Templates and kits',
+    note: 'Open source on GitHub.',
+    items: [
+      {
+        name: 'Excel Beginners Practice Lab',
+        detail: '12 self-correcting workbooks with live formula validation against a hidden key.',
+        href: 'https://github.com/Ghostiemoh/excel-beginners-practice-lab',
+        kind: 'GitHub'
+      },
+      {
+        name: '30-day Excel, SQL and Power BI series',
+        detail: 'A daily curriculum with exercise templates and datasets.',
+        href: 'https://github.com/Ghostiemoh/Excel-SQL-Mastery-Template',
+        kind: 'GitHub'
+      },
+      {
+        name: 'Solana Analytics Skill',
+        detail: 'A coding-agent skill for Dune and Flipside SQL, IDL decoding, and holder analysis.',
+        href: 'https://github.com/Ghostiemoh/solana-analytics-skill',
+        kind: 'GitHub'
+      }
+    ]
+  }
+];
+
+// Writing series, shown as filters on /writing. Every post names one in its
+// frontmatter as `series:`.
+export const writingSeries = [
+  { id: 'nigeria', label: 'Nigeria in numbers' },
+  { id: 'onchain', label: 'On-chain' },
+  { id: 'business', label: 'Business dashboards' }
 ];

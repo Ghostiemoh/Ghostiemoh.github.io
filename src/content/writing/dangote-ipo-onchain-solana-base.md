@@ -3,6 +3,7 @@ title: The Dangote IPO is tokenised on two chains, and the copycats out-traded i
 date: 2026-09-15
 description: Identical ₦200m tranches went live on Solana and Base six minutes apart. One is settling cleanly, one is 17% behind, and the impersonation market around them is far larger than either.
 thumbnail: /images/writing-dune-dangote-thumb.jpg
+series: onchain
 ---
 
 <style>

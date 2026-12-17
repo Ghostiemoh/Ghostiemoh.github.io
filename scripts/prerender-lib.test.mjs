@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clipDescription, renderHead, parseFrontmatter } from './prerender-lib.mjs';
+import { clipDescription, renderHead, parseFrontmatter, renderRss } from './prerender-lib.mjs';
 
 const TEMPLATE = `<html lang="en"><head>
 <link rel="canonical" href="https://ghostiemoh.com/" />
@@ -66,5 +66,23 @@ describe('renderHead', () => {
 
   it('keeps the app mount point', () => {
     expect(html).toContain('<div id="app"></div>');
+  });
+});
+
+describe('renderRss', () => {
+  const xml = renderRss({
+    site: 'https://example.com',
+    title: 'A & B',
+    description: 'Feed',
+    posts: [{ slug: 'one', title: 'Rates <fell>', date: '2026-09-30', description: 'It\'s "true"', category: 'On-chain' }]
+  });
+
+  it('escapes text and links each item to its post', () => {
+    expect(xml).toContain('<title>A &amp; B</title>');
+    expect(xml).toContain('<title>Rates &lt;fell&gt;</title>');
+    expect(xml).toContain('<link>https://example.com/writing/one</link>');
+    expect(xml).toContain('<category>On-chain</category>');
+    expect(xml).toContain('It&apos;s &quot;true&quot;');
+    expect(xml).toContain('Wed, 30 Sep 2026 00:00:00 GMT');
   });
 });

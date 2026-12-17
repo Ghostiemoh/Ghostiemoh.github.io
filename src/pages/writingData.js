@@ -86,6 +86,7 @@ export const posts = Object.entries(modules)
       date: data.date || '',
       description: data.description || '',
       thumbnail: data.thumbnail || '',
+      series: data.series || '',
       dateLabel: dateLabel(data.date),
       readingMinutes: readingMinutes(body),
       body,

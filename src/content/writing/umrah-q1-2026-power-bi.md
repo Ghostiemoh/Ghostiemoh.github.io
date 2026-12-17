@@ -3,6 +3,7 @@ title: Fifteen million Umrah performers, five pages deep, and the page that admi
 date: 2026-09-14
 description: A full walkthrough of the Umrah Q1 2026 Power BI build across all five pages. Internal and external performers move in opposite directions through Ramadan, 86% of external arrivals come by air, and a dedicated page states an honest planning range instead of a fabricated Nigeria figure.
 thumbnail: /images/writing-umrah-thumb.webp
+series: business
 ---
 
 <style>

@@ -1,6 +1,15 @@
 import React from 'react';
 import { profile } from '../utils/portfolioData';
 
+// Navigation shared by every page outside the homepage.
+export const SUB_NAV = [
+  { key: 'work', label: 'Work', href: '/' },
+  { key: 'services', label: 'Services', href: '/services' },
+  { key: 'nigeria', label: 'Data desk', href: '/nigeria' },
+  { key: 'tools', label: 'Tools', href: '/tools' },
+  { key: 'writing', label: 'Writing', href: '/writing' }
+];
+
 export function WritingHeader({ current }) {
   return (
     <header className="site-header site-header--writing">
@@ -13,18 +22,51 @@ export function WritingHeader({ current }) {
           </span>
         </a>
         <nav className="header-nav writing-nav" aria-label="Primary">
-          <a href="/" className="nav-link">Work</a>
-          <a
-            href="/writing"
-            className="nav-link"
-            aria-current={current === 'writing' ? 'page' : undefined}
-          >
-            Writing
-          </a>
-          <a href="/#contact" className="nav-link">Contact</a>
+          {SUB_NAV.map((item) => (
+            <a
+              key={item.key}
+              href={item.href}
+              className="nav-link"
+              aria-current={current === item.key ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>
+  );
+}
+
+// Ways to follow new reports. There is no mailing list service behind the
+// site, so email sign-up is a pre-written message to the author.
+export function Subscribe() {
+  const subject = encodeURIComponent('Add me to new reports');
+  const body = encodeURIComponent(
+    'Hi, please add me to the list for new reports.\n\nSeries I care about (Nigeria in numbers, On-chain, Business dashboards, or all):\n'
+  );
+  return (
+    <aside className="subscribe" aria-labelledby="subscribe-title">
+      <p className="eyebrow">Get new reports</p>
+      <h2 id="subscribe-title">One dataset, read properly, when it is ready.</h2>
+      <p>
+        A new piece lands when a release is worth reading closely: a fresh NBS
+        publication, a move on-chain, or a dataset with a story in it. Pick a series,
+        or take them all.
+      </p>
+      <div className="subscribe-actions">
+        <a href={`mailto:${profile.email}?subject=${subject}&body=${body}`} className="btn btn-solid">
+          Join by email
+        </a>
+        <a href="/rss.xml" className="btn btn-outline">RSS feed</a>
+        <a href={profile.twitter} target="_blank" rel="noreferrer" className="btn btn-outline">
+          Follow on X
+        </a>
+        <a href={profile.telegram} target="_blank" rel="noreferrer" className="btn btn-outline">
+          Telegram
+        </a>
+      </div>
+    </aside>
   );
 }
 
@@ -37,6 +79,8 @@ export function WritingFooter() {
         </p>
         <div className="footer-links">
           <a href="/">Work</a>
+          <a href="/services">Services</a>
+          <a href="/rss.xml">RSS</a>
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={profile.twitter} target="_blank" rel="noreferrer">X</a>

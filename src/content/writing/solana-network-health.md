@@ -3,6 +3,7 @@ title: Solana's transaction failure rate has climbed every month this year
 date: 2026-09-14
 description: 5.1 billion user transactions in the last 30 days at a 57% success rate. The failure rate rose from 24% in April to 43% in August even as throughput nearly doubled, the signature of bots spraying transactions to land memecoin and arbitrage fills.
 thumbnail: /images/writing-dune-network-health-thumb.webp
+series: onchain
 ---
 
 <style>

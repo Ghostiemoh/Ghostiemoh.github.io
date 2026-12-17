@@ -2,6 +2,7 @@
 title: Nigeria's outbound travel market is smaller than it looks, and the phones make it smaller still
 date: 2026-09-06
 description: Nigeria sends about 2.2 million air travellers abroad a year, but only around 440,000 carry a phone that can run an eSIM. The opening for a travel eSIM is real, concentrated, and best reached through the businesses travellers already book with.
+series: nigeria
 ---
 
 <style>

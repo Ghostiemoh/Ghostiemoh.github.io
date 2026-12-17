@@ -3,6 +3,7 @@ title: Nigeria's inflation stopped falling in 2026. Food is why, and the map sho
 date: 2026-10-22
 description: Inflation halved in a year, from a 34.8% peak to 15%, then sat near 15% for nine months. Core prices kept cooling while food turned around. A Power BI build on nine NBS releases, with a hex map of every state.
 thumbnail: /images/writing-cpi-thumb.webp
+series: nigeria
 ---
 
 <style>

@@ -3,6 +3,7 @@ title: Four pages, one flat export, and a product that outearned its own unit co
 date: 2026-09-14
 description: A full walkthrough of the Apocalypse Food Prep Power BI rebuild, page by page. Revenue fell every month while margin held flat, the best-margin product was not the best seller, and two of the report's own KPI cards turned up blank for a reason worth explaining rather than hiding.
 thumbnail: /images/writing-apocalypse-thumb.webp
+series: business
 ---
 
 <style>

@@ -8,8 +8,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { clipDescription, parseFrontmatter, renderHead } from './prerender-lib.mjs';
-import { caseStudies, profile } from '../src/utils/portfolioData.js';
+import { clipDescription, parseFrontmatter, renderHead, renderRss } from './prerender-lib.mjs';
+import { caseStudies, dataDesk, profile, writingSeries } from '../src/utils/portfolioData.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -41,6 +41,40 @@ write(
   })
 );
 
+// The standalone pages each get their own static file. Without one, Vercel has
+// no route for them and would serve the 404 page.
+const pages = [
+  {
+    path: 'services',
+    title: `Services | ${profile.name}`,
+    description:
+      'Data cleaning, SQL reporting, Excel and Power BI dashboards, and on-chain analysis. What you send, what you get, and a short brief form to start.'
+  },
+  {
+    path: 'nigeria',
+    title: `Nigeria Data Desk | ${profile.name}`,
+    description:
+      'Nigeria’s inflation, GDP, and telecoms figures from the latest NBS releases, rebuilt and checked, with a plain read of what each one means and what to watch next.'
+  },
+  {
+    path: 'tools',
+    title: `Free tools and files | ${profile.name}`,
+    description:
+      'Free Power BI custom visuals, including a Nigeria hex tile map and a dumbbell chart, plus the real workbooks and report files behind each case study.'
+  }
+];
+for (const page of pages) {
+  write(
+    join(dist, page.path, 'index.html'),
+    renderHead(template, {
+      url: `${SITE}/${page.path}`,
+      title: page.title,
+      description: page.description,
+      image: `${SITE}/og.png`
+    })
+  );
+}
+
 for (const post of posts) {
   // A JPG copy of the thumbnail, because not every previewer renders WebP.
   const og = `/images/og/${post.slug}.jpg`;
@@ -66,6 +100,13 @@ const llms = [
   '',
   `Based in ${profile.location}. Contact: ${profile.email}. Code: ${profile.github}`,
   '',
+  '## Pages',
+  '',
+  `- [Services](${SITE}/services): ${pages[0].description}`,
+  `- [Nigeria Data Desk](${SITE}/nigeria): ${dataDesk.map((d) => `${d.indicator} ${d.headline.value} (${d.period})`).join(', ')}.`,
+  `- [Free tools and files](${SITE}/tools): ${pages[2].description}`,
+  `- [RSS feed](${SITE}/rss.xml)`,
+  '',
   '## Case studies',
   '',
   ...caseStudies.map((c) => `- [${c.title}](${SITE}/#work): ${clipDescription(c.outcome, 220)}`),
@@ -77,4 +118,17 @@ const llms = [
 ].join('\n');
 writeFileSync(join(dist, 'llms.txt'), llms);
 
-console.log(`prerendered /writing and ${posts.length} posts, wrote llms.txt`);
+writeFileSync(
+  join(dist, 'rss.xml'),
+  renderRss({
+    site: SITE,
+    title: `${profile.name}: data analysis writing`,
+    description: profile.summary,
+    posts: posts.map((p) => ({
+      ...p,
+      category: writingSeries.find((x) => x.id === p.series)?.label
+    }))
+  })
+);
+
+console.log(`prerendered /writing, ${pages.length} pages and ${posts.length} posts, wrote llms.txt and rss.xml`);

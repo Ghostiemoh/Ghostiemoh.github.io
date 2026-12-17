@@ -3,6 +3,7 @@ title: 79% of a memecoin's supply sat in the creator's wallets before anyone els
 date: 2026-09-14
 description: A full wallet-by-wallet trace of one Solana memecoin, ANSEM, from its creation transaction. The creator bought 79% of supply for $6,274, started selling within 50 seconds, and the token still ran 2,115x to a $389M peak eleven days later.
 thumbnail: /images/writing-dune-ansem-thumb.webp
+series: onchain
 ---
 
 <style>

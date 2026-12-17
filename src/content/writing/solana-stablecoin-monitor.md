@@ -3,6 +3,7 @@ title: USDC alone outweighs Solana's other four largest stablecoins combined
 date: 2026-09-14
 description: $7.3B of USDC sits on-chain across 8.2 million accounts, more than USDT, USD1, PYUSD and USDG added together. USD1 is the outlier worth watching, $1.2B held by only 37,000 accounts, one of the most concentrated stablecoins on any chain.
 thumbnail: /images/writing-dune-stablecoin-thumb.webp
+series: onchain
 ---
 
 <style>

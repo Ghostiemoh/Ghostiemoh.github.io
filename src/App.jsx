@@ -27,9 +27,10 @@ import { revealClass, useReveal } from './utils/motion';
 
 const NAV = [
   { label: 'Work', href: '#work' },
+  { label: 'Services', href: '/services' },
+  { label: 'Data desk', href: '/nigeria' },
+  { label: 'Tools', href: '/tools' },
   { label: 'Writing', href: '/writing' },
-  { label: 'Method', href: '#method' },
-  { label: 'Proof', href: '#proof' },
   { label: 'Contact', href: '#contact' }
 ];
 
@@ -290,6 +291,13 @@ function Services() {
               <p className="service-scope">{s.scope}</p>
             </div>
           ))}
+        </div>
+        <div className="services-more">
+          <a href="/services" className="btn btn-solid">
+            See what each package includes
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/services#brief" className="btn btn-outline">Start a brief</a>
         </div>
         <p className="services-note">{profile.confidentialityNote}</p>
       </Reveal>
@@ -623,7 +631,7 @@ function Shelf() {
 
 /* ------------------------------------------------------------ bar figure */
 
-function BarFigure({ chart, title, desc }) {
+export function BarFigure({ chart, title, desc }) {
   const slug = title.replace(/\W+/g, '-').toLowerCase();
   const titleId = `fig-t-${slug}`;
   const descId = `fig-d-${slug}`;
@@ -908,10 +916,7 @@ function Contact() {
           <p className="eyebrow">Contact</p>
           <h2>Start with a short brief, or just send the messy file.</h2>
           <p>{profile.availability}</p>
-          <a
-            href={`mailto:${profile.email}?subject=Project%20enquiry`}
-            className="btn btn-solid btn-lg"
-          >
+          <a href="/services#brief" className="btn btn-solid btn-lg">
             <Mail size={16} aria-hidden="true" />
             Start a project
           </a>

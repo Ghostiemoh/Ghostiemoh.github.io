@@ -3,6 +3,7 @@ title: Solana's DEX market has no single leader, and it never sits still
 date: 2026-09-14
 description: PumpSwap tops the venue ranking at about 20%, then a dozen venues split the rest in single digits. New wallets outnumber returning ones two to one every week, and a late-August spike in both volume and trade count shows just how fast the mix can move.
 thumbnail: /images/writing-dune-dex-overview-thumb.webp
+series: onchain
 ---
 
 <style>

@@ -2,6 +2,7 @@
 title: The call centre was not slow, it was late
 date: 2026-08-20
 description: A support line was hitting its answer rate and missing its speed target. The two numbers were measuring different problems, and only one of them was about the agents.
+series: business
 ---
 
 <style>

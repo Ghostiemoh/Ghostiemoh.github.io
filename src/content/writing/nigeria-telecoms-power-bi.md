@@ -3,6 +3,7 @@ title: Nigeria's telecoms market, five pages deep, and where one small operator 
 date: 2026-09-14
 description: A full walkthrough of the Nigeria Telecoms Power BI build across all five pages. The 2 billion headline is seven quarters added together, MTN and Airtel hold 86% of the market between them, and a dedicated page benchmarks ntel, the operator this project was built for, at 0.027% market share.
 thumbnail: /images/writing-telecom-thumb.webp
+series: nigeria
 ---
 
 <style>

@@ -48,6 +48,8 @@ featured case study. Rules:
 - Every figure has an SVG `<title>` and `<desc>`, and a plain-language
   "What to notice" caption sits directly beneath it.
 - Numbers must trace to a workbook in `/public/projects` or a linked repo.
+- The Data Desk headline figure is large Source Serif in `--ink`, never accent;
+  the accent stays on the one highlighted bar in each figure.
 
 ## Motion
 

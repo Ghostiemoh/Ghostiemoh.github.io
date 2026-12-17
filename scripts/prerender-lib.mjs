@@ -66,3 +66,49 @@ export function renderHead(template, { url, title, description, image, imageAlt,
   }
   return html;
 }
+
+export function escapeXml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// RSS 2.0 feed of the writing section, newest first. Posts carry title, date
+// (YYYY-MM-DD), description, slug and an optional category.
+export function renderRss({ site, title, description, posts }) {
+  const items = posts
+    .map((p) => {
+      const link = `${site}/writing/${p.slug}`;
+      const date = new Date(`${p.date}T00:00:00Z`).toUTCString();
+      return [
+        '    <item>',
+        `      <title>${escapeXml(p.title)}</title>`,
+        `      <link>${link}</link>`,
+        `      <guid isPermaLink="true">${link}</guid>`,
+        `      <pubDate>${date}</pubDate>`,
+        p.category ? `      <category>${escapeXml(p.category)}</category>` : null,
+        `      <description>${escapeXml(p.description)}</description>`,
+        '    </item>'
+      ]
+        .filter(Boolean)
+        .join('\n');
+    })
+    .join('\n');
+  const updated = posts[0] ? new Date(`${posts[0].date}T00:00:00Z`).toUTCString() : new Date().toUTCString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(title)}</title>
+    <link>${site}/writing</link>
+    <atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>${escapeXml(description)}</description>
+    <language>en</language>
+    <lastBuildDate>${updated}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+}

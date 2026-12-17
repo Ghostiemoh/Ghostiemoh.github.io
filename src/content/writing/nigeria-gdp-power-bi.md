@@ -3,6 +3,7 @@ title: Nigeria's economy grew 4.43%, and almost nothing underneath it stood stil
 date: 2026-09-30
 description: The headline barely moved between Q2 2025 and Q2 2026. Underneath it electricity swung 22 points, oil's contribution more than halved, and two sectors carried half the growth. A Power BI build, from NBS tables to a custom visual.
 thumbnail: /images/writing-gdp-thumb.webp
+series: nigeria
 ---
 
 <style>

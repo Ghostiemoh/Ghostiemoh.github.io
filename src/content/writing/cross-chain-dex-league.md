@@ -3,6 +3,7 @@ title: The biggest DEX in crypto is not on Solana or Ethereum
 date: 2026-09-14
 description: Ranking every chain Dune indexes on one common basis puts BNB Chain first at roughly $84B in 30 days, almost entirely PancakeSwap. Solana is second, Ethereum third, and most chains below the top four turn out to be single-DEX economies once you actually look.
 thumbnail: /images/writing-dune-cross-chain-thumb.webp
+series: onchain
 ---
 
 <style>

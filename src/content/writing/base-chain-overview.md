@@ -3,6 +3,7 @@ title: One DEX and a Bitcoin-exposure token carry most of Base's on-chain activi
 date: 2026-09-14
 description: Aerodrome holds 52% of Base's $26B in monthly DEX volume on its own. Past the obvious WETH and USDC pairs, the third-largest traded asset is cbBTC, making Base a real venue for Bitcoin exposure on an EVM chain.
 thumbnail: /images/writing-dune-base-thumb.webp
+series: onchain
 ---
 
 <style>

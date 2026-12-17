@@ -3,6 +3,7 @@ title: The pump.fun graduation rate tripled while launches were actually falling
 date: 2026-09-14
 description: 1.15 million tokens launch on pump.fun every 30 days, but only 2.8% ever reach PumpSwap. That graduation rate has roughly tripled since June, from 0.9% to 2.9%, over the same months monthly launches eased off their spring peak.
 thumbnail: /images/writing-dune-pumpfun-thumb.webp
+series: onchain
 ---
 
 <style>

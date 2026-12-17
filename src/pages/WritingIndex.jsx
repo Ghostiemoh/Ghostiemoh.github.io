@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { profile } from '../utils/portfolioData';
+import { profile, writingSeries } from '../utils/portfolioData';
 import { posts } from './writingData';
 import {
   WritingHeader,
   WritingFooter,
+  Subscribe,
   setMeta,
   setCanonical,
   setSocial
@@ -14,7 +15,22 @@ const TITLE = `Writing | ${profile.name}`;
 const DESC =
   'Long-form write-ups of data analysis work: the question, the first reading that turned out wrong, and the number a decision could rest on.';
 
+function initialSeries() {
+  if (typeof window === 'undefined') return '';
+  const s = new URLSearchParams(window.location.search).get('series') || '';
+  return writingSeries.some((x) => x.id === s) ? s : '';
+}
+
 export default function WritingIndex() {
+  const [series, setSeries] = useState(initialSeries);
+  const shown = series ? posts.filter((p) => p.series === series) : posts;
+
+  const choose = (id) => {
+    setSeries(id);
+    const url = id ? `/writing?series=${id}` : '/writing';
+    window.history.replaceState(null, '', url);
+  };
+
   useEffect(() => {
     document.title = TITLE;
     setMeta('description', DESC);
@@ -37,8 +53,24 @@ export default function WritingIndex() {
           </p>
         </header>
 
+        <div className="series-filter" role="group" aria-label="Filter by series">
+          {[{ id: '', label: 'All' }, ...writingSeries].map((s) => (
+            <button
+              key={s.id || 'all'}
+              type="button"
+              aria-pressed={series === s.id}
+              onClick={() => choose(s.id)}
+            >
+              {s.label}
+              <span className="series-count">
+                {s.id ? posts.filter((p) => p.series === s.id).length : posts.length}
+              </span>
+            </button>
+          ))}
+        </div>
+
         <ul className="post-list">
-          {posts.map((post) => (
+          {shown.map((post) => (
             <li key={post.slug}>
               <a href={`/writing/${post.slug}`}>
                 {post.thumbnail && (
@@ -54,6 +86,7 @@ export default function WritingIndex() {
                 )}
                 <span className="post-list-text">
                   <span className="post-list-meta">
+                    {seriesLabel(post.series)} <span aria-hidden="true">&middot;</span>{' '}
                     {post.dateLabel} <span aria-hidden="true">&middot;</span>{' '}
                     {post.readingMinutes} min read
                   </span>
@@ -67,8 +100,14 @@ export default function WritingIndex() {
             </li>
           ))}
         </ul>
+
+        <Subscribe />
       </main>
       <WritingFooter />
     </>
   );
+}
+
+function seriesLabel(id) {
+  return writingSeries.find((s) => s.id === id)?.label || '';
 }

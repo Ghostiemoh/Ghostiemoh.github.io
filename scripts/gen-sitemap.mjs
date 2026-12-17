@@ -33,6 +33,12 @@ const urls = [
     changefreq: 'weekly',
     priority: '0.8'
   },
+  ...['services', 'nigeria', 'tools'].map((page) => ({
+    loc: `${SITE}/${page}`,
+    lastmod: today,
+    changefreq: 'monthly',
+    priority: '0.8'
+  })),
   ...posts.map((p) => ({
     loc: `${SITE}/writing/${p.slug}`,
     lastmod: p.date,
