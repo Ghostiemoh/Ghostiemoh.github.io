@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowUpRight, Download, Github } from 'lucide-react';
 import { BarFigure, Reveal } from '../App.jsx';
 import CountUp from '../utils/CountUp.jsx';
+import SplitWords from '../utils/SplitWords.jsx';
 import { caseStudies, dataDesk, profile } from '../utils/portfolioData';
 import { WritingHeader, WritingFooter, Subscribe, setMeta, setCanonical, setSocial } from './WritingChrome';
 
@@ -26,7 +27,7 @@ export default function DataDesk() {
         <div className="wrap">
           <header className="writing-head page-head">
             <p className="eyebrow">Nigeria Data Desk</p>
-            <h1>Nigeria’s numbers, rebuilt and read properly.</h1>
+            <h1 className="split"><SplitWords text="Nigeria’s numbers, rebuilt and read properly." /></h1>
             <p className="writing-head-lede">
               The latest NBS releases on inflation, growth, and telecoms. Each figure is
               recomputed from the underlying tables before it appears here, then given a

@@ -53,23 +53,29 @@ featured case study. Rules:
 
 ## Motion
 
-Purposeful and short. Motion explains or confirms something; it never decorates.
-Logic lives in `src/utils/motion.js`, styles in the motion block at the end of
-`src/index.css`.
+Bold but purposeful: every move plays once and points at content. Logic lives in
+`src/utils/motion.js`, `CountUp.jsx` and `SplitWords.jsx`; styles in the motion
+blocks at the end of `src/index.css`.
 
-- Page openings rise in on load (560ms, staggered 70ms); the hero rail steps in
-  one stage at a time.
-- Sections fade and rise as they enter view (200ms). Lists and grids marked
-  `stagger` bring their items in 60ms apart.
-- Charts draw themselves: bars grow from the baseline in sequence, then the
-  value labels fade in. Without JavaScript they render fully drawn.
-- Headline figures count up to their value with `CountUp` and always settle on
-  the exact original string. Screen readers get only the final value.
-- Pointer feedback: buttons press down, arrows nudge, cards lift 2px.
-- A 2px ink reading-progress bar on posts (scroll-driven CSS, no JavaScript),
-  and a 220ms cross-fade between pages where the browser supports it.
+- Page headlines rise word by word with a soft focus pull (720ms, 55ms apart);
+  the rest of the opening block follows, and the heavy rule under it draws from
+  the left. The hero rail steps in one stage at a time.
+- Sections rise 32px into view with a light blur-to-sharp (650ms). Lists and
+  grids marked `stagger` bring their items in 90ms apart, and their 2px top
+  rules draw across.
+- Case study images and the portrait wipe up into view and settle from a
+  slight zoom.
+- Charts draw themselves: gridlines sweep in, bars spring up past their mark and
+  settle, then the values rise in. Without JavaScript they render fully drawn.
+- Headline figures count up with `CountUp` (1.4s) and always settle on the
+  exact original string. Screen readers get only the final value.
+- Pointer feedback: an ink underline slides under nav links (and stays under
+  the current page), outline buttons fill with ink from the left, buttons press
+  down, arrows nudge, cards lift or slide.
+- A 2px ink reading-progress bar on posts (scroll-driven CSS), and page changes
+  where the old page drifts up and the new one rises in, where supported.
 - Still banned: parallax, glow, scanlines, looping or ambient animation, and any
-  motion library.
+  motion library. Motion never uses the accent colour.
 - Everything is removed under `prefers-reduced-motion`.
 
 ## Voice

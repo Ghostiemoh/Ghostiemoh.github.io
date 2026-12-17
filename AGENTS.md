@@ -30,7 +30,8 @@ There is no lint script and no ESLint config in this repo.
   standard case studies), method, proof, contact. Keep it one file unless it
   passes ~600 lines.
 - `src/utils/motion.js` holds the reveal-on-scroll hook, the count-up hook
-  (`useCountUp`, used by `src/utils/CountUp.jsx`) and the timing tokens. The CSS
+  (`useCountUp`, used by `src/utils/CountUp.jsx`) and the timing tokens;
+  `src/utils/SplitWords.jsx` splits page headlines for the word-by-word entrance. The CSS
   side is the motion block at the end of `src/index.css`; `brand.md` lists what
   is allowed. Do not add a motion library; framer-motion was removed on purpose.
 - Charts are inline `<svg>` built by `BarFigure` in `App.jsx` from the `chart`

@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { timing, revealClass, prefersReducedMotion } from './motion';
 
 describe('motion timing tokens', () => {
-  it('keeps the reveal short and non-looping', () => {
-    expect(timing.revealMs).toBeLessThanOrEqual(250);
+  it('keeps the reveal under a second and non-looping', () => {
+    expect(timing.revealMs).toBeLessThanOrEqual(700);
     expect(timing.staggerMs).toBeLessThanOrEqual(100);
     expect(timing.ease).toMatch(/cubic-bezier/);
   });

@@ -24,6 +24,7 @@ import {
   shelf
 } from './utils/portfolioData';
 import { revealClass, useReveal } from './utils/motion';
+import SplitWords from './utils/SplitWords.jsx';
 
 const NAV = [
   { label: 'Work', href: '#work' },
@@ -195,7 +196,7 @@ function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-lead">
           <p className="eyebrow">Data Analyst Portfolio</p>
-          <h1>{profile.headline}</h1>
+          <h1 className="split"><SplitWords text={profile.headline} /></h1>
           <p className="hero-summary">{profile.summary}</p>
           <div className="hero-actions">
             <a href="#work" className="btn btn-solid">

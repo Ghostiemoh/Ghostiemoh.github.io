@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { profile, writingSeries } from '../utils/portfolioData';
 import { posts } from './writingData';
+import SplitWords from '../utils/SplitWords.jsx';
 import {
   WritingHeader,
   WritingFooter,
@@ -45,7 +46,7 @@ export default function WritingIndex() {
       <main id="main" className="writing-wrap">
         <header className="writing-head">
           <p className="eyebrow">Writing</p>
-          <h1>Analysis, written out in full.</h1>
+          <h1 className="split"><SplitWords text="Analysis, written out in full." /></h1>
           <p className="writing-head-lede">
             Each piece takes one dataset and walks the whole path: the question, the
             first reading that turned out to be wrong, what I checked, and the figure a

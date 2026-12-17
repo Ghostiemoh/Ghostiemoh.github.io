@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { engagementSteps, faqs, profile, services } from '../utils/portfolioData';
 import { Reveal } from '../App.jsx';
+import SplitWords from '../utils/SplitWords.jsx';
 import { WritingHeader, WritingFooter, setMeta, setCanonical, setSocial } from './WritingChrome';
 
 const URL = 'https://ghostiemoh.com/services';
@@ -25,7 +26,7 @@ export default function ServicesPage() {
         <div className="wrap">
           <header className="writing-head page-head">
             <p className="eyebrow">Services</p>
-            <h1>Bring the messy file. Leave with a decision.</h1>
+            <h1 className="split"><SplitWords text="Bring the messy file. Leave with a decision." /></h1>
             <p className="writing-head-lede">
               Four ways to work together, each built around one question you need
               answered. Every engagement ends with the files, a written read of what

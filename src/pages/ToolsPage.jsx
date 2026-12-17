@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowUpRight, Download, Github } from 'lucide-react';
 import { profile, tools } from '../utils/portfolioData';
 import { Reveal } from '../App.jsx';
+import SplitWords from '../utils/SplitWords.jsx';
 import { WritingHeader, WritingFooter, setMeta, setCanonical, setSocial } from './WritingChrome';
 
 const URL = 'https://ghostiemoh.com/tools';
@@ -27,7 +28,7 @@ export default function ToolsPage() {
         <div className="wrap">
           <header className="writing-head page-head">
             <p className="eyebrow">Tools</p>
-            <h1>Free tools and the files behind the work.</h1>
+            <h1 className="split"><SplitWords text="Free tools and the files behind the work." /></h1>
             <p className="writing-head-lede">
               Custom Power BI visuals I wrote when the built-in ones were not enough, and
               the real workbooks behind the case studies. Free to download and use. A

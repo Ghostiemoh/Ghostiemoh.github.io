@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 // the prefers-reduced-motion block in index.css and by the checks below.
 
 export const timing = {
-  revealMs: 200,
+  revealMs: 650,
   ease: 'cubic-bezier(0.23, 1, 0.32, 1)',
   staggerMs: 60,
-  countMs: 900
+  countMs: 1400
 };
 
 // Class string for a reveal target. `base` stays applied; the transform/opacity
