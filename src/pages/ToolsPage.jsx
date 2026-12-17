@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowUpRight, Download, Github } from 'lucide-react';
 import { profile, tools } from '../utils/portfolioData';
+import { Reveal } from '../App.jsx';
 import { WritingHeader, WritingFooter, setMeta, setCanonical, setSocial } from './WritingChrome';
 
 const URL = 'https://ghostiemoh.com/tools';
@@ -40,7 +41,7 @@ export default function ToolsPage() {
                 <h2 id={slug(group.group)} className="page-section-title">{group.group}</h2>
                 {group.note && <p>{group.note}</p>}
               </div>
-              <ul className="tool-list">
+              <Reveal as="ul" className="tool-list stagger">
                 {group.items.map((item) => (
                   <li key={item.name}>
                     <div className="tool-text">
@@ -71,7 +72,7 @@ export default function ToolsPage() {
                     )}
                   </li>
                 ))}
-              </ul>
+              </Reveal>
             </section>
           ))}
 

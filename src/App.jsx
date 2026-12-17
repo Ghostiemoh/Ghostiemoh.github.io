@@ -60,7 +60,7 @@ export default function App() {
   );
 }
 
-function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
+export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
   const { ref, visible } = useReveal();
   return (
     <Tag ref={ref} className={`${revealClass(visible)} ${className}`.trim()} {...rest}>
@@ -283,7 +283,7 @@ function Services() {
         <h2 className="services-title">
           Bring a dataset, a recurring question, or a dashboard that is not landing.
         </h2>
-        <div className="services-grid">
+        <div className="services-grid stagger">
           {services.map((s) => (
             <div key={s.title} className="service">
               <h3>{s.title}</h3>
@@ -327,7 +327,7 @@ function Work() {
           ))}
         </div>
 
-        <Reveal className="standard-grid">
+        <Reveal className="standard-grid stagger">
           {standard.map((project) => (
             <StandardCase key={project.id} project={project} />
           ))}
@@ -641,13 +641,15 @@ export function BarFigure({ chart, title, desc }) {
     return `${chart.prefix || ''}${s}${chart.unit || ''}`;
   };
   const horizontal = chart.orientation === 'horizontal';
+  const { ref: drawRef, visible: drawn } = useReveal({ threshold: 0.35 });
   const W = 720;
   const H = horizontal ? 214 : 384;
 
   const svg = (children) => (
     <svg
+      ref={drawRef}
       viewBox={`0 0 ${W} ${H}`}
-      className="figure"
+      className={`figure ${horizontal ? 'figure--h' : 'figure--v'}${drawn ? ' is-drawn' : ''}`}
       role="img"
       aria-labelledby={`${titleId} ${descId}`}
       preserveAspectRatio="xMidYMid meet"
@@ -698,6 +700,7 @@ export function BarFigure({ chart, title, desc }) {
                 height={barH}
                 rx="1"
                 className={bar.highlight ? 'fig-bar fig-bar--hi' : 'fig-bar'}
+                style={{ '--i': i }}
               />
               {hasGap && (
                 <rect x={trackX + w} y={y} width={markX - (trackX + w)} height={barH} fill="url(#hatch)" />
@@ -706,6 +709,7 @@ export function BarFigure({ chart, title, desc }) {
                 x={valueX}
                 y={y + barH / 2 + 4}
                 className={bar.highlight ? 'fig-value fig-value--hi' : 'fig-value'}
+                style={{ '--i': i }}
               >
                 {bar.display}
               </text>
@@ -773,6 +777,7 @@ export function BarFigure({ chart, title, desc }) {
               rx="1"
               className={cls}
               fill={bar.muted ? 'url(#hatch)' : undefined}
+              style={{ '--i': i }}
             />
             {bar.tag && !bar.muted && (
               <text x={cx} y={y - 30} textAnchor="middle" className="fig-annot fig-annot--strong">
@@ -784,6 +789,7 @@ export function BarFigure({ chart, title, desc }) {
               y={y - 12}
               textAnchor="middle"
               className={bar.highlight ? 'fig-value fig-value--hi' : 'fig-value'}
+              style={{ '--i': i }}
             >
               {bar.display}
             </text>
@@ -814,7 +820,7 @@ function Method() {
           title="The same four steps behind every case above."
           lede="A project is judged by the question it answers, not the tool it used."
         />
-        <Reveal className="method-grid">
+        <Reveal className="method-grid stagger">
           {method.map((m) => (
             <div key={m.step} className="method-card">
               <span className="flow-num">{m.step}</span>
@@ -823,7 +829,7 @@ function Method() {
             </div>
           ))}
         </Reveal>
-        <Reveal className="capability-grid">
+        <Reveal className="capability-grid stagger">
           {capabilities.map((c) => (
             <div key={c.title} className="capability">
               <h3>{c.title}</h3>

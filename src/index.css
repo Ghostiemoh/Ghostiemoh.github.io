@@ -2495,3 +2495,273 @@ svg {
     white-space: nowrap;
   }
 }
+
+/* ================================================================= motion
+   Every effect here is purposeful and short, and all of it is switched off in
+   the prefers-reduced-motion block at the end. Only `.js` pages animate, so a
+   page without JavaScript shows everything at rest. */
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --stagger: 60ms;
+}
+
+/* Page entrance: the opening block of each page rises in on load. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js .hero-lead > *,
+.js .page-head > *,
+.js .writing-head > *,
+.js .post-head > * {
+  animation: rise-in 560ms var(--ease-out) both;
+}
+
+.js .hero-lead > :nth-child(2),
+.js .page-head > :nth-child(2),
+.js .writing-head > :nth-child(2),
+.js .post-head > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.js .hero-lead > :nth-child(3),
+.js .page-head > :nth-child(3),
+.js .writing-head > :nth-child(3),
+.js .post-head > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.js .hero-lead > :nth-child(n + 4),
+.js .page-head > :nth-child(n + 4),
+.js .writing-head > :nth-child(n + 4),
+.js .post-head > :nth-child(n + 4) {
+  animation-delay: 210ms;
+}
+
+/* The hero's data-to-decision rail steps in one stage at a time. */
+.js .flow li {
+  animation: rise-in 480ms var(--ease-out) both;
+  animation-delay: calc(280ms + var(--n, 0) * 90ms);
+}
+
+.js .flow li:nth-child(1) { --n: 0; }
+.js .flow li:nth-child(2) { --n: 1; }
+.js .flow li:nth-child(3) { --n: 2; }
+.js .flow li:nth-child(4) { --n: 3; }
+.js .flow li:nth-child(5) { --n: 4; }
+
+/* Staggered lists. `.stagger` waits for its Reveal to enter view;
+   `.stagger-load` plays as soon as the page renders. */
+.js .reveal.stagger {
+  opacity: 1;
+  transform: none;
+}
+
+.js .stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transition-delay: calc(var(--n, 0) * var(--stagger));
+}
+
+.js .is-visible.stagger > *,
+.js .is-visible .stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js .stagger-load > * {
+  animation: rise-in 480ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--n, 0) * var(--stagger));
+}
+
+.stagger > :nth-child(2), .stagger-load > :nth-child(2) { --n: 1; }
+.stagger > :nth-child(3), .stagger-load > :nth-child(3) { --n: 2; }
+.stagger > :nth-child(4), .stagger-load > :nth-child(4) { --n: 3; }
+.stagger > :nth-child(5), .stagger-load > :nth-child(5) { --n: 4; }
+.stagger > :nth-child(6), .stagger-load > :nth-child(6) { --n: 5; }
+.stagger > :nth-child(7), .stagger-load > :nth-child(7) { --n: 6; }
+.stagger > :nth-child(n + 8), .stagger-load > :nth-child(n + 8) { --n: 7; }
+
+/* Charts draw themselves: bars grow from the baseline in sequence, then their
+   values fade in. The SVG is fully drawn without JavaScript. */
+.js .figure .fig-bar {
+  transform-box: fill-box;
+  transition: transform 760ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js .figure--v .fig-bar {
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+}
+
+.js .figure--h .fig-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.js .figure .fig-value,
+.js .figure .fig-annot {
+  opacity: 0;
+  transition: opacity 360ms ease;
+  transition-delay: calc(420ms + var(--i, 0) * 90ms);
+}
+
+.js .figure.is-drawn .fig-bar {
+  transform: none;
+}
+
+.js .figure.is-drawn .fig-value,
+.js .figure.is-drawn .fig-annot {
+  opacity: 1;
+}
+
+/* Counting figures keep a steady width while the digits change. */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small responses to the pointer. */
+.btn {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+    transform 120ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn .lucide-arrow-right,
+a .lucide-arrow-up-right,
+.post-back .lucide-arrow-left {
+  transition: transform 180ms var(--ease-out);
+}
+
+.btn:hover .lucide-arrow-right {
+  transform: translateX(3px);
+}
+
+a:hover .lucide-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
+.post-back:hover .lucide-arrow-left {
+  transform: translateX(-3px);
+}
+
+.desk-jump a,
+.tool-list li,
+.pkg {
+  transition: border-color 150ms ease, transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.desk-jump a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.post-list li a .post-list-thumb {
+  transition: transform 300ms var(--ease-out);
+}
+
+.post-list li a:hover .post-list-thumb {
+  transform: scale(1.02);
+}
+
+.faq summary {
+  transition: color 150ms ease;
+}
+
+.faq summary:hover {
+  color: rgb(var(--accent-dark));
+}
+
+.faq details[open] p {
+  animation: rise-in 260ms var(--ease-out) both;
+}
+
+/* Reading progress on long posts, driven by scroll alone (no JavaScript).
+   Ink, not accent: the accent belongs to the post's own figures. */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 60;
+    background: rgb(var(--ink));
+    transform-origin: 0 50%;
+    animation: read-grow linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Smooth cross-fade between pages in browsers that support it. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Reduced motion: everything at rest, immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-lead > *,
+  .js .page-head > *,
+  .js .writing-head > *,
+  .js .post-head > *,
+  .js .flow li,
+  .js .stagger-load > *,
+  .faq details[open] p {
+    animation: none;
+  }
+
+  .js .stagger > *,
+  .js .figure .fig-bar,
+  .js .figure .fig-value,
+  .js .figure .fig-annot {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:active,
+  .desk-jump a:hover,
+  .post-list li a:hover .post-list-thumb,
+  .btn:hover .lucide-arrow-right,
+  a:hover .lucide-arrow-up-right,
+  .post-back:hover .lucide-arrow-left {
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

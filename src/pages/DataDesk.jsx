@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowUpRight, Download, Github } from 'lucide-react';
-import { BarFigure } from '../App.jsx';
+import { BarFigure, Reveal } from '../App.jsx';
+import CountUp from '../utils/CountUp.jsx';
 import { caseStudies, dataDesk, profile } from '../utils/portfolioData';
 import { WritingHeader, WritingFooter, Subscribe, setMeta, setCanonical, setSocial } from './WritingChrome';
 
@@ -31,11 +32,11 @@ export default function DataDesk() {
               recomputed from the underlying tables before it appears here, then given a
               plain read and the one thing to watch in the next release.
             </p>
-            <nav className="desk-jump" aria-label="Indicators">
+            <nav className="desk-jump stagger-load" aria-label="Indicators">
               {dataDesk.map((d) => (
                 <a key={d.id} href={`#${d.id}`}>
                   <span>{d.indicator}</span>
-                  <strong>{d.headline.value}</strong>
+                  <CountUp as="strong" value={d.headline.value} />
                   <span>{d.period}</span>
                 </a>
               ))}
@@ -86,17 +87,17 @@ function Indicator({ desk }) {
       <div className="indicator-grid">
         <div>
           <div className="indicator-headline">
-            <span className="indicator-value">{desk.headline.value}</span>
+            <CountUp className="indicator-value" value={desk.headline.value} />
             <span className="indicator-label">{desk.headline.label}</span>
           </div>
-          <dl className="indicator-figures">
+          <Reveal as="dl" className="indicator-figures stagger">
             {desk.figures.map((f) => (
               <div key={f.label}>
                 <dt>{f.label}</dt>
                 <dd>{f.value}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
           <dl className="field-grid indicator-read">
             <div className="field">
               <dt>The read</dt>

@@ -26,3 +26,23 @@ describe('prefersReducedMotion', () => {
     expect(prefersReducedMotion()).toBe(false);
   });
 });
+
+import { parseFigure, formatFigure } from './motion';
+
+describe('count-up figures', () => {
+  it('ends on exactly the original text', () => {
+    for (const text of ['14.63%', '₦119.29 trillion', '327.5 million', '1,251', '4.14 points', '52.1%']) {
+      const parts = parseFigure(text);
+      expect(formatFigure(parts, parts.value)).toBe(text);
+    }
+  });
+
+  it('starts from zero with the same shape', () => {
+    expect(formatFigure(parseFigure('₦119.29 trillion'), 0)).toBe('₦0.00 trillion');
+    expect(formatFigure(parseFigure('12,345'), 1234)).toBe('1,234');
+  });
+
+  it('leaves text without a number alone', () => {
+    expect(parseFigure('B.Sc')).toBeNull();
+  });
+});

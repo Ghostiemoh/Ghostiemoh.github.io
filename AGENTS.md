@@ -29,8 +29,10 @@ There is no lint script and no ESLint config in this repo.
 - `src/App.jsx` is the whole UI in one file: header, hero, work (featured plus
   standard case studies), method, proof, contact. Keep it one file unless it
   passes ~600 lines.
-- `src/utils/motion.js` holds the single reveal-on-scroll hook and its timing
-  tokens. Do not add a motion library; framer-motion was removed on purpose.
+- `src/utils/motion.js` holds the reveal-on-scroll hook, the count-up hook
+  (`useCountUp`, used by `src/utils/CountUp.jsx`) and the timing tokens. The CSS
+  side is the motion block at the end of `src/index.css`; `brand.md` lists what
+  is allowed. Do not add a motion library; framer-motion was removed on purpose.
 - Charts are inline `<svg>` built by `BarFigure` in `App.jsx` from the `chart`
   object on a featured case study. See `brand.md` for the figure rules.
 

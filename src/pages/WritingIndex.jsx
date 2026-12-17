@@ -69,7 +69,7 @@ export default function WritingIndex() {
           ))}
         </div>
 
-        <ul className="post-list">
+        <ul className="post-list stagger-load" key={series || 'all'}>
           {shown.map((post) => (
             <li key={post.slug}>
               <a href={`/writing/${post.slug}`}>

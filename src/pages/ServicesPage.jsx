@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { engagementSteps, faqs, profile, services } from '../utils/portfolioData';
+import { Reveal } from '../App.jsx';
 import { WritingHeader, WritingFooter, setMeta, setCanonical, setSocial } from './WritingChrome';
 
 const URL = 'https://ghostiemoh.com/services';
@@ -38,7 +39,7 @@ export default function ServicesPage() {
 
           <section aria-labelledby="packages-title">
             <h2 id="packages-title" className="page-section-title">Packages</h2>
-            <div className="pkg-grid">
+            <Reveal className="pkg-grid stagger">
               {services.map((s) => (
                 <article key={s.id} id={s.id} className="pkg">
                   <p className="service-scope">{s.scope}</p>
@@ -65,12 +66,12 @@ export default function ServicesPage() {
                   </a>
                 </article>
               ))}
-            </div>
+            </Reveal>
           </section>
 
           <section aria-labelledby="process-title" className="page-section">
             <h2 id="process-title" className="page-section-title">How it runs</h2>
-            <ol className="steps">
+            <Reveal as="ol" className="steps stagger">
               {engagementSteps.map((step, i) => (
                 <li key={step.title}>
                   <span className="flow-num">{String(i + 1).padStart(2, '0')}</span>
@@ -78,7 +79,7 @@ export default function ServicesPage() {
                   <p>{step.detail}</p>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </section>
 
           <section aria-labelledby="brief-title" className="page-section brief-section" id="brief">

@@ -38,6 +38,7 @@ export default function WritingPost({ slug }) {
   return (
     <>
       <a href="#main" className="skip-link">Skip to main content</a>
+      <div className="read-progress" aria-hidden="true" />
       <WritingHeader current="writing" />
       <main id="main" className="writing-wrap">
         {post ? (

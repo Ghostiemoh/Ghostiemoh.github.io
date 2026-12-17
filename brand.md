@@ -53,9 +53,24 @@ featured case study. Rules:
 
 ## Motion
 
-One fade-and-rise as a section enters view, 200ms, and nothing else. No parallax,
-glow, scanlines, or looping animation. Fully removed under
-`prefers-reduced-motion`. Logic lives in `src/utils/motion.js`.
+Purposeful and short. Motion explains or confirms something; it never decorates.
+Logic lives in `src/utils/motion.js`, styles in the motion block at the end of
+`src/index.css`.
+
+- Page openings rise in on load (560ms, staggered 70ms); the hero rail steps in
+  one stage at a time.
+- Sections fade and rise as they enter view (200ms). Lists and grids marked
+  `stagger` bring their items in 60ms apart.
+- Charts draw themselves: bars grow from the baseline in sequence, then the
+  value labels fade in. Without JavaScript they render fully drawn.
+- Headline figures count up to their value with `CountUp` and always settle on
+  the exact original string. Screen readers get only the final value.
+- Pointer feedback: buttons press down, arrows nudge, cards lift 2px.
+- A 2px ink reading-progress bar on posts (scroll-driven CSS, no JavaScript),
+  and a 220ms cross-fade between pages where the browser supports it.
+- Still banned: parallax, glow, scanlines, looping or ambient animation, and any
+  motion library.
+- Everything is removed under `prefers-reduced-motion`.
 
 ## Voice
 
