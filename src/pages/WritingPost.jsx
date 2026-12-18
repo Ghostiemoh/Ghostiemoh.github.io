@@ -52,7 +52,19 @@ export default function WritingPost({ slug }) {
               {post.description && <p className="post-standfirst">{post.description}</p>}
             </header>
 
-            {post.thumbnail && (
+            {post.video ? (
+              <div className="post-hero-video">
+                <video
+                  src={post.video}
+                  poster={post.poster || undefined}
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={`Video: ${post.title}`}
+                />
+              </div>
+            ) : post.thumbnail && (
               <img
                 className="post-hero"
                 src={post.thumbnail}

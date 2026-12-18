@@ -51,6 +51,17 @@ featured case study. Rules:
 - The Data Desk headline figure is large Source Serif in `--ink`, never accent;
   the accent stays on the one highlighted bar in each figure.
 
+### Writing posts: video hero and pull quotes
+
+- A post can set `video` (and `poster`) in its frontmatter. The video then
+  replaces the thumbnail under the title, centred on a dark band and capped at
+  78vh so a vertical reel never fills the screen. The thumbnail still drives
+  the writing index card and the share image.
+- `<p class="post-pull">` sets one line from the post large, in Source Serif
+  with an ink rule on the left. Use one or two per long post, never the accent.
+- Figures and screenshots of a project may use that project's own palette when
+  the post is about it.
+
 ## Motion
 
 Bold but purposeful: every move plays once and points at content. Logic lives in

@@ -1587,6 +1587,36 @@ svg {
   margin-bottom: 2.5rem;
 }
 
+.post-hero-video {
+  display: flex;
+  justify-content: center;
+  background: rgb(6 9 8);
+  border: var(--border);
+  padding: 1.5rem 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.post-hero-video video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  aspect-ratio: 9 / 16;
+  background: rgb(6 9 8);
+}
+
+/* A pull quote: one line from the post, set large to break up long reads. */
+.post-body .post-pull {
+  max-width: 34ch;
+  margin: 2.4rem 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 3px solid rgb(var(--ink) / 0.8);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: rgb(var(--ink));
+}
+
 .post-body {
   font-size: 1.06rem;
   line-height: 1.72;
