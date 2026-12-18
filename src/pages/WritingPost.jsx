@@ -58,7 +58,6 @@ export default function WritingPost({ slug }) {
                   src={post.video}
                   poster={post.poster || undefined}
                   controls
-                  muted
                   playsInline
                   preload="metadata"
                   aria-label={`Video: ${post.title}`}
