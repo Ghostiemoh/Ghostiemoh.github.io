@@ -5,6 +5,15 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/writing/dune-dashboards-2026", "destination": "/writing", "permanent": true },
-    { "source": "/writing/power-bi-dashboards-rebuilt", "destination": "/writing", "permanent": true }
+    { "source": "/writing/power-bi-dashboards-rebuilt", "destination": "/writing", "permanent": true },
+    { "source": "/legacy", "destination": "/", "permanent": true },
+    { "source": "/legacy/index.html", "destination": "/", "permanent": true },
+    { "source": "/legacy/resume.html", "destination": "/resume.html", "permanent": true },
+    { "source": "/legacy/projects", "destination": "/", "permanent": true },
+    { "source": "/legacy/projects/index.html", "destination": "/", "permanent": true },
+    { "source": "/projects/index.html", "destination": "/", "permanent": true },
+    { "source": "/projects", "destination": "/", "permanent": true },
+    { "source": "/Certificates/:file", "destination": "/legacy/Certificates/:file", "permanent": true },
+    { "source": "/projects/apocalypse-dashboard.pbix", "destination": "/projects/apocalypse-dashboard.pdf", "permanent": true }
   ]
 }
